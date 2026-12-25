@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кем вы будете в новом году – New Year Квиз</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/artwork.js" defer></script>
+  <script src="js/intro-sprites.js" defer></script>
+  <script src="js/animation.js" defer></script>
+</head>
+<body class="page page--green page--intro">
+  <div class="art garland" data-asset="balls.png" aria-hidden="true"></div>
+  <main class="intro">
+    <h1 class="display intro__title"><span class="heading-line">Кем вы будете</span> <span class="heading-line">в&nbsp;новом году</span></h1>
+    <div class="intro__animation" aria-hidden="true">
+      <div class="art intro-goat" data-asset="sheep2.png"></div>
+      <canvas class="animation-frames" id="intro-frames" width="612" height="472" hidden></canvas>
+    </div>
+    <div class="intro__details">
+      <div class="intro__actions">
+        <p>Ответьте на&nbsp;вопросы<br>и&nbsp;узнайте свой вайб&nbsp;2027</p>
+        <a class="button" href="quiz.html">Узнать</a>
+      </div>
+      <div class="art intro-year" data-asset="year2.png" aria-hidden="true"></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <a class="about-link" href="about.html">О&nbsp;проекте</a>
+    <small>©Topina Anastasia</small>
+  </footer>
+</body>
+</html>

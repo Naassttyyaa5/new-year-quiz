@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ваш результат – New Year Квиз</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/artwork.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/animation.js" defer></script>
+</head>
+<body class="page page--green page--answer">
+  <div class="art garland" data-asset="balls.png" aria-hidden="true"></div>
+  <main class="content result">
+    <div class="result-transition" id="result-transition" hidden role="status" aria-label="Готовим результат">
+      <img class="animation-frames" id="result-frames" width="610" height="660"
+           data-src="video/animation2.png" data-duration="1322" alt="">
+    </div>
+    <section class="result__content" id="result" hidden aria-labelledby="role-title">
+      <div class="result-banner">
+        <span class="art star star--pink" data-asset="pinkA.png" aria-hidden="true"></span>
+        <h1 class="display result__heading"><span class="heading-piece">Поздравляем</span> <span class="heading-piece">вы</span></h1>
+        <span class="art star star--pink" data-asset="pinkA.png" aria-hidden="true"></span>
+      </div>
+      <div class="result-card">
+        <img id="role-image" width="1270" height="1239" alt="">
+        <div class="result-card__copy">
+          <h2 class="display" id="role-title" tabindex="-1"></h2>
+          <p id="role-description"></p>
+        </div>
+      </div>
+      <div class="result-action">
+        <span class="art star star--yellow" data-asset="yellowA.png" aria-hidden="true"></span>
+        <a class="button" href="quiz.html?restart=1">Пройти ещё&nbsp;раз</a>
+        <span class="art star star--yellow" data-asset="yellowA.png" aria-hidden="true"></span>
+      </div>
+      <div class="art answer-year" data-asset="yearA.png" aria-hidden="true"></div>
+    </section>
+    <section class="result__content" id="result-missing" aria-labelledby="missing-title" hidden>
+      <h1 class="display" id="missing-title">Ваш результат</h1>
+      <p>Ответьте на&nbsp;все вопросы, чтобы узнать свою роль.</p>
+      <a class="button" href="quiz.html">К вопросам</a>
+    </section>
+    <noscript><p>Для просмотра результата включите JavaScript в браузере.</p></noscript>
+  </main>
+  <footer class="site-footer" id="result-footer" hidden>
+    <a class="about-link" href="about.html">О&nbsp;проекте</a>
+    <small>©Topina Anastasia</small>
+  </footer>
+</body>
+</html>
