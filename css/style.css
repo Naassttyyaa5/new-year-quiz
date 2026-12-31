@@ -2,34 +2,31 @@
 
 @font-face {
   font-family: Inter;
-  src: url("../fonts/Inter-Regular.otf") format("opentype"),
-       url("../fonts/Inter-Regular.ttf") format("truetype");
+  src: url("../fonts/Inter-Regular.otf") format("opentype");
   font-display: swap;
 }
 
 @font-face {
   font-family: Palui;
-  src: url("../fonts/PaluiSPDemo-Bold.otf") format("opentype"),
-       url("../fonts/Montserrat-Bold.ttf") format("truetype");
+  src: url("../fonts/PaluiSPDemo-Bold.otf") format("opentype");
   font-weight: 700;
   font-display: swap;
 }
 
 @font-face {
   font-family: Olivia;
-  src: url("../fonts/Olivia-Regular.otf") format("opentype"),
-       url("../fonts/Caveat-Regular.ttf") format("truetype");
+  src: url("../fonts/Olivia-Regular.otf") format("opentype");
   font-display: swap;
 }
 
 :root {
-  --pink: #e89ba5;
+  --pink: #FFBAC6;
   --green: #005a36;
   --paper: #fbf8f3;
   --ink: #19191b;
   --red: #bf0909;
   --red-active: #7a0404;
-  --gold: #f7d17c;
+  --gold: #FFF2D3;
   --choice-paper: #fffff3;
   --choice-red: #e82d0a;
   --food-hover: #e42220;
@@ -166,7 +163,7 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
 .home-title__script {
   position: relative;
   z-index: 1;
-  margin-bottom: -24px;
+  margin-bottom: -42px;
   color: var(--red);
   font: 400 clamp(56px, 7vw, 120px)/0.95 var(--font-script);
   white-space: nowrap;
@@ -182,9 +179,6 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
   position: relative;
   flex-shrink: 0;
   aspect-ratio: var(--art-ratio, 1);
-  background-repeat: no-repeat;
-  background-size: var(--art-size, contain);
-  background-position: var(--art-position, center);
 }
 
 .art-file {
@@ -195,10 +189,9 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
   object-fit: contain;
 }
 
-.home-goat, .home-year { background-image: url("../img/home-reference.webp"); }
-.home-goat { width: min(100%, 504px); width: min(100%, 47svh, 504px); }
-.home-year { width: min(56%, 256px); width: min(56%, 27svh, 256px); }
-.home-year--desktop.art--has-file { width: min(100%, 512px); width: min(100%, 51svh, 512px); aspect-ratio: 2 / 1; }
+.home-goat { width: min(100%, 47svh, 504px); --art-ratio: 279 / 261; }
+.home-year { --art-ratio: 222 / 258; }
+.home-year--desktop { width: min(100%, 51svh, 512px); --art-ratio: 2 / 1; }
 .home-year--mobile { display: none; }
 
 @media (min-width: 768px) {
@@ -218,13 +211,10 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
 }
 
 .garland {
-  width: min(100%, 768px);
-  margin-inline: auto;
+  width: 100%;
+  height: clamp(40px, 11vw, 112px);
 }
-.garland.art--has-file { height: clamp(56px, 11vw, 112px); aspect-ratio: auto; }
-.garland.art--desktop-file { width: 100%; }
-.garland .art-file { object-fit: contain; object-position: center top; }
-.garland, .intro-goat, .intro-year { background-image: url("../img/intro-reference.webp"); }
+.garland .art-file { object-position: center top;}
 
 .page--intro {
   height: 100vh;
@@ -232,7 +222,9 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
   min-height: 360px;
 }
 
-.page--intro .garland { max-height: min(80px, 11svh); }
+.page--intro .garland {
+  height: min(80px, 11svh, 14.5vw);
+}
 .page--intro .site-footer { flex-shrink: 0; padding-block: 0 8px; }
 
 .intro {
@@ -263,7 +255,10 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
   width: 100%;
 }
 
-.intro-goat { width: min(40%, 20svh, 240px); }
+.intro-goat {
+  width: min(40%, 20svh, 240px);
+  --art-ratio: 180 / 222;
+}
 
 .intro__details {
   position: relative;
@@ -282,7 +277,10 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
   gap: var(--gap-action);
 }
 
-.intro-year { width: min(30%, 21svh, 176px); }
+.intro-year {
+  width: min(38%, 34svh, 344px);
+  --art-ratio: 344 / 383;
+}
 .result-transition .animation-frames { width: min(100%, 440px); height: auto; object-fit: contain; }
 .intro__animation .animation-frames { position: absolute; inset: 0; width: 100%; height: 100%; }
 .intro__animation--playing .intro-goat,
@@ -291,7 +289,8 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
 .quiz, .quiz-form, .result, .result__content { display: flex; flex-direction: column; }
 .quiz { gap: var(--gap-section); color: var(--paper); }
 .quiz-heading { display: flex; flex-direction: column; gap: var(--gap-heading); }
-.quiz-heading h1 { max-width: 1020px; }
+.quiz-heading h1 { max-width: 1020px; text-wrap: normal; }
+.quiz-heading .heading-line { white-space: nowrap; }
 .quiz-heading p { font-size: clamp(20px, 2.4vw, 32px); }
 .quiz-mobile-break { display: none; }
 .quiz-form { gap: var(--gap-section); }
@@ -348,7 +347,17 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
   }
   .question--mood { flex: 0 0 calc(3 * var(--visual-card-size) + 2 * var(--gap-answer)); }
   .question--food { flex: 0 0 calc(2 * var(--visual-card-size) + var(--gap-answer)); }
-  .question--mood legend, .question--food legend { min-height: 2lh; }
+  .question--mood legend, .question--food legend {
+    font-size: clamp(18px, 2.25vw, 23px);
+  }
+  .question--gifts { container-type: inline-size; }
+  .question--gifts legend {
+    font-size: min(1.15em, 3.55cqi);
+    white-space: nowrap;
+  }
+}
+@media (768px <= width < 1024px) {
+  .question--purchase, .question--gifts { flex-basis: 100%; }
 }
 .answer--visual .choice { padding: 0; overflow: hidden; }
 .answer--visual .choice::after {
@@ -364,11 +373,19 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
   width: 100%;
   aspect-ratio: 1;
   border-radius: inherit;
-  background-image: url("../img/answer-reference.webp");
 }
 
 .answer--visual .art-file { object-fit: cover; }
-.art.art--has-file { background-image: none; }
+.visual-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 8px;
+  font-size: clamp(12px, 2.4vw, 16px);
+  text-align: center;
+}
+.art--has-file .visual-caption { display: none; }
 .answer--mood:active .choice .art,
 .answer--mood input:checked + .choice .art { opacity: 0.5; }
 .answer--mood:active .choice::after,
@@ -388,7 +405,7 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
 .quiz-footer { position: relative; min-height: 112px; color: var(--paper); }
 .quiz-footer .footer-goat { position: absolute; left: 16px; bottom: 8px; }
 .page--quiz .site-footer { color: var(--paper); }
-.footer-goat { width: 112px; background-image: url("../img/form-footer-reference.webp"); }
+.footer-goat { width: 112px; --art-ratio: 108 / 136; }
 
 .page--answer .garland { max-height: min(96px, 9svh); }
 .result { justify-content: center; padding-block: clamp(8px, 2svh, 24px); }
@@ -419,7 +436,7 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
 .result-card__copy h2 { font-size: clamp(20px, min(4.2vw, 7svh), 52px); text-align: center; }
 #role-title:focus { outline: none; }
 .result-action { margin-top: 0; }
-.answer-year { width: min(75%, 35svh, 320px); background-image: url("../img/result-reference.webp"); }
+.answer-year { width: min(75%, 35svh, 320px); --art-ratio: 351 / 157; }
 .result-transition { display: flex; justify-content: center; align-items: center; min-height: 50svh; }
 .star { width: clamp(16px, 4.5vw, 48px); aspect-ratio: 1; }
 .star--pink { --star-color: #e89ba5; }
@@ -476,10 +493,10 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
 .about-title__script {
   position: absolute;
   z-index: 1;
-  top: 0.14em;
-  left: 0.9em;
+  top: 0.15em;
+  left: 1.02em;
   color: var(--red);
-  font: 400 clamp(42px, min(16cqw, 13svh), 112px)/1 var(--font-script);
+  font: 400 clamp(48px, min(18cqw, 14.7svh), 128px)/1 var(--font-script);
   letter-spacing: normal;
   white-space: nowrap;
 }
@@ -496,19 +513,25 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
 .about-entry .button { align-self: flex-start; min-width: min(216px, 100%); }
 .about-vaibi { gap: var(--gap-answer); align-items: center; }
 .about-vaibi p { max-width: 34ch; }
+.about-vaibi__desktop-break { display: initial; }
 
-.about-year-desktop, .about-goat-desktop { background-image: url("../img/about-desktop-reference.webp"); }
 .about-year-desktop {
+  --art-ratio: 576 / 256;
   align-self: flex-end;
   width: min(calc(100% + clamp(32px, 20vw - 132px, 128px)), 79svh, 736px);
   margin-inline-end: -16px;
 }
-.about-goat-desktop { width: min(74%, 36svh, 360px); }
-.about-year-mobile, .about-vaibi__goat { background-image: url("../img/about-mobile-reference.webp"); }
-.about-year-mobile { display: none; }
-.about-vaibi__goat { width: min(26%, 88px); }
+.about-goat-desktop { width: min(74%, 36svh, 360px); --art-ratio: 344 / 322; }
+.about-year-mobile { display: none; --art-ratio: 119 / 132; }
+.about-vaibi__goat { width: min(26%, 88px); --art-ratio: 140 / 146; }
 
 @media (max-width: 767px) {
+  .page--answer .garland {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 430 / 60;
+  }
   .page { font-size: 16px; }
   .content { width: min(100% - 32px, 512px); padding-block: 32px; }
   .display { font-size: clamp(24px, 7vw, 40px); }
@@ -526,7 +549,7 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
   .home .site-footer { padding-block: 0 16px; }
   .home .home-title__script { font-size: clamp(32px, min(13vw, 8svh), 64px); }
   .home .home-title__block { font-size: clamp(42px, min(16vw, 11svh), 88px); }
-  .home-title__script { margin-bottom: -16px; font-size: clamp(40px, 13vw, 64px); }
+  .home-title__script { margin-bottom: -20px; font-size: clamp(40px, 13vw, 64px); }
   .home-title__block { font-size: clamp(56px, 16vw, 88px); }
   .home-art { display: contents; }
   .home-goat { order: -1; width: min(80%, 304px); width: min(78%, 304px, 31svh); }
@@ -540,14 +563,16 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
   }
   .intro__details { align-items: center; gap: 8px; }
   .intro__actions { min-width: 0; gap: 16px; }
-  .intro__actions p { font-size: clamp(13px, 3.8vw, 16px); }
+  .intro__actions p {
+    font-size: clamp(13px, 3.8vw, 16px);
+    white-space: normal;
+  }
   .intro__actions .button { min-width: min(160px, 100%); }
   .mobile-line-break { display: initial; }
-  .intro-year { width: min(26%, 17svh, 112px); }
+  .intro-year { width: min(32%, 22svh, 152px); }
 
   .quiz-mobile-break { display: initial; }
   .quiz-heading h1 { font-size: clamp(16px, 5vw, 25px); }
-  .quiz-heading .heading-line { white-space: nowrap; }
   .question { flex-basis: 100%; }
   .question legend { font-size: clamp(16px, 4.55vw, 18px); }
   .answers { width: 82%; margin-inline: auto; }
@@ -564,8 +589,15 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
   .result__heading { font-size: clamp(16px, 5.2vw, 28px); }
   .result-card { flex-direction: column; gap: clamp(8px, 1.8svh, 16px); padding: clamp(12px, 2.4svh, 24px); }
   .result-card img { width: min(52%, 24svh, 196px); }
-  .result-card__copy { width: 100%; gap: clamp(8px, 1.6svh, 16px); }
-  .result-card__copy h2 { font-size: clamp(16px, 5.2vw, 26px); }
+  .result-card__copy {
+    width: 100%;
+    gap: clamp(8px, 1.6svh, 16px);
+    container-type: inline-size;
+  }
+  .result-card__copy h2 {
+    font-size: clamp(12px, 4.8cqw, 22px);
+    overflow-wrap: anywhere;
+  }
   .result-card__copy p { font-size: clamp(13px, 3.8vw, 16px); line-height: 1.3; }
   .answer-year { width: min(64%, 27svh, 230px); }
   .result-action { gap: 8px; }
@@ -588,7 +620,7 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
   }
   .about-title__mobile { display: block; white-space: nowrap; }
   .about-title__script {
-    inset: auto 0 0.1em;
+    inset: auto 0 0.03em;
     font-size: clamp(40px, 18cqw, 88px);
     text-transform: none;
   }
@@ -601,38 +633,15 @@ a:focus-visible, button:focus-visible, .answer input:focus-visible + .choice {
   .about-entry .button { width: min(100%, 296px); }
   .about-year-mobile { display: block; width: min(27%, 15svh, 100px); }
   .about-vaibi { align-items: flex-start; }
+  .about-vaibi__desktop-break { display: none; }
   .about-vaibi__goat { width: min(28%, 14svh, 104px); transform: translateY(-8px); }
 }
-
-/* Позиции иллюстраций в файлах макетов. */
-.home-goat { --art-ratio: 279 / 261; --art-size: 126.88172% 299.61686%; --art-position: 50.66667% 4.60653%; }
-.home-year { --art-ratio: 222 / 258; --art-size: 159.45946% 303.10078%; --art-position: 50.75758% 91.79389%; }
-.garland { --art-ratio: 496 / 76; --art-size: 241.93548% 1610.52632%; --art-position: 79.26136% 2.35192%; }
-.intro-goat { --art-ratio: 181 / 205; --art-size: 662.98343% 597.07317%; --art-position: 69.28361% 33.85672%; }
-.intro-year { --art-ratio: 212 / 229; --art-size: 566.03774% 534.49782%; --art-position: 59.51417% 85.42714%; }
-.answer-year { --art-ratio: 351 / 157; --art-size: 147.00855% 705.73248%; --art-position: 46.66667% 85.80442%; }
-.footer-goat { --art-ratio: 108 / 136; --art-size: 340.74074% 638.23529%; --art-position: 6.92308% 97.81421%; }
-.mood-1 { --art-ratio: 160 / 160; --art-size: 296.25000% 648.75000%; --art-position: 18.47134% 7.74487%; }
-.mood-2 { --art-ratio: 160 / 160; --art-size: 296.25000% 648.75000%; --art-position: 74.84076% 7.74487%; }
-.mood-3 { --art-ratio: 160 / 160; --art-size: 296.25000% 648.75000%; --art-position: 18.47134% 27.79043%; }
-.mood-4 { --art-ratio: 160 / 160; --art-size: 296.25000% 648.75000%; --art-position: 74.84076% 27.79043%; }
-.mood-5 { --art-ratio: 160 / 160; --art-size: 296.25000% 648.75000%; --art-position: 18.47134% 47.49431%; }
-.mood-6 { --art-ratio: 160 / 160; --art-size: 296.25000% 648.75000%; --art-position: 74.84076% 47.49431%; }
-.food-1 { --art-ratio: 159 / 159; --art-size: 298.11321% 652.83019%; --art-position: 18.41270% 76.10922%; }
-.food-2 { --art-ratio: 159 / 159; --art-size: 298.11321% 652.83019%; --art-position: 74.60317% 76.10922%; }
-.food-3 { --art-ratio: 159 / 159; --art-size: 298.11321% 652.83019%; --art-position: 18.41270% 96.13197%; }
-.food-4 { --art-ratio: 159 / 159; --art-size: 298.11321% 652.83019%; --art-position: 74.60317% 96.13197%; }
-
-.about-year-desktop { --art-ratio: 576 / 256; --art-size: 250.34722% 302.34375%; --art-position: 85.91224% 16.02317%; }
-.about-goat-desktop { --art-ratio: 344 / 322; --art-size: 419.18605% 240.37267%; --art-position: 83.60656% 86.50442%; }
-.about-year-mobile { --art-ratio: 119 / 132; --art-size: 420.16807% 837.87879%; --art-position: 86.61417% 24.53799%; }
-.about-vaibi__goat { --art-ratio: 140 / 146; --art-size: 357.14286% 757.53425%; --art-position: 9.72222% 86.25000%; }
 
 @media (max-height: 500px) {
   .page--intro .garland { max-height: 40px; }
   .intro__actions { gap: 8px; }
   .intro__actions .button { min-height: 40px; padding-block: 8px; }
-  .intro-year { width: min(20%, 15svh, 112px); }
+  .intro-year { width: min(26%, 21svh, 128px); }
 }
 
 @media (max-width: 767px) and (max-height: 650px) {
